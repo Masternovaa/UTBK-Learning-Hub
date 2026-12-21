@@ -1,7 +1,7 @@
 import {createContext,useContext,useState} from "react";
 const Ctx=createContext();
 // In-memory (guest). Replace with Supabase reads/writes later.
-const sample=[{subject:"pu",correct:7,total:10,date:"Sample 1"},{subject:"pk",correct:5,total:10,date:"Sample 2"},{subject:"pbm",correct:8,total:10,date:"Sample 3"}];
+const sample=[{subject:"pu",correct:7,total:10,date:"Contoh 1"},{subject:"pk",correct:5,total:10,date:"Contoh 2"},{subject:"pbm",correct:8,total:10,date:"Contoh 3"}];
 export function ProgressProvider({children}){
 const [history,setHistory]=useState(sample),[done,setDone]=useState([]),[recent,setRecent]=useState([]);
 return <Ctx.Provider value={{history,done,recent,

@@ -7,5 +7,5 @@ export default function App(){return <Routes><Route element={<MainLayout/>}>
 <Route index element={<Home/>}/><Route path="dashboard" element={<Dashboard/>}/><Route path="subjects" element={<Subjects/>}/>
 <Route path="subjects/:id" element={<LearningMaterials/>}/><Route path="practice" element={<PracticeQuestions/>}/>
 <Route path="login" element={<Login/>}/><Route path="register" element={<Register/>}/>
-<Route path="*" element={<p>Page not found. <Link className="text-brand" to="/">Go home</Link></p>}/>
+<Route path="*" element={<p>Halaman tidak ditemukan. <Link className="text-brand" to="/">Ke halaman utama</Link></p>}/>
 </Route></Routes>}
