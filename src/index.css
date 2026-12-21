@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-canvas font-sans leading-relaxed text-ink antialiased; }
+h1, h2, h3 { @apply font-display font-bold tracking-tight text-navy; }
+:focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface p-5 shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-brand to-[#164A9F] px-4 py-2.5 font-bold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40; }
+  .ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 font-medium text-navy transition hover:border-brand hover:bg-mist disabled:cursor-not-allowed disabled:opacity-40; }
+  .field { @apply w-full rounded-xl border border-[#8792A8] bg-surface px-3 py-2.5 text-ink transition focus:border-brand; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

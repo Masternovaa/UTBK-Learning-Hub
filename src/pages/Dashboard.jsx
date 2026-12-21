@@ -1,0 +1,12 @@
+import {Link} from "react-router-dom";import {BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer} from "recharts";
+import subjects from "../data/subjects";import {useProgress} from "../progress";
+const pct=a=>{const t=a.reduce((n,r)=>n+r.total,0);return t?Math.round(a.reduce((n,r)=>n+r.correct,0)/t*100):0};
+export default function Dashboard(){const {history,done,recent}=useProgress();
+const data=subjects.map(s=>({id:s.id,name:s.id.toUpperCase(),full:s.name,rows:history.filter(r=>r.subject===s.id)})).filter(d=>d.rows.length).map(d=>({...d,accuracy:pct(d.rows)}));
+const weak=[...data].sort((a,b)=>a.accuracy-b.accuracy)[0];
+return <><h1 className="text-3xl">Welcome back, learner</h1><p className="mt-1 text-muted">Guest progress includes sample data and resets when you reload.</p>
+<div className="mt-5 grid gap-4 sm:grid-cols-3">{[["Questions scored",history.reduce((n,r)=>n+r.total,0)],["Accuracy",pct(history)+"%"],["Topics completed",done.length]].map(([l,v])=><div key={l} className="card"><p className="text-muted">{l}</p><p className="mt-1 font-display text-3xl text-brand">{v}</p></div>)}</div>
+<div className="card mt-4"><h2 className="mb-3 text-xl">Accuracy by subject</h2><ResponsiveContainer height={220}><BarChart data={data}><XAxis dataKey="name" stroke="#566074"/><YAxis domain={[0,100]} stroke="#566074" width={32}/><Tooltip cursor={false} contentStyle={{background:"#FFFFFF",border:"1px solid #D8DEE9",borderRadius:12}}/><Bar dataKey="accuracy" fill="#1D5FD1" radius={6}/></BarChart></ResponsiveContainer></div>
+<div className="mt-4 grid gap-4 md:grid-cols-2"><div className="card"><h2 className="text-xl">Recommended next</h2>{weak&&<><p className="my-3 text-muted">{weak.full} has your lowest accuracy.</p><Link className="btn" to={`/subjects/${weak.id}`}>Review material</Link></>}<Link className="ghost mt-3" to="/practice">Practise questions</Link></div>
+<div className="card"><h2 className="text-xl">Recently opened</h2>{recent.length?recent.map(k=><Link key={k} className="mt-2 block text-navy" to={`/subjects/${k.split("/")[0]}`}>{k.replace("/",": ")}</Link>):<p className="mt-3 text-muted">Open a topic and it will appear here.</p>}</div></div>
+<div className="card mt-4"><h2 className="text-xl">Quiz history</h2>{[...history].reverse().map((r,i)=><p key={i} className="mt-2 flex justify-between text-muted"><span>{r.subject.toUpperCase()}, {r.date}</span><span>{r.correct}/{r.total}</span></p>)}</div></>}

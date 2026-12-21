@@ -1,0 +1,1 @@
+export default function AnswerExplanation({q}){return <div className="card border-brand/30"><h3 className="text-navy">{q.correct_answer?`Correct answer: ${q.correct_answer}`:"No answer key, so this question is not scored"}</h3><p className="mt-2 text-muted">{q.explanation||"No explanation available yet."}</p></div>}
