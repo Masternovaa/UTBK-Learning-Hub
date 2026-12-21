@@ -17,3 +17,7 @@ h1, h2, h3 { @apply font-display font-bold tracking-tight text-navy; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+@layer components {
+  .page-head { @apply mb-6 border-b border-line pb-4; }
+}

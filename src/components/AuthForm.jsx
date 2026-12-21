@@ -1,6 +1,6 @@
 import {useState} from "react";import {Link} from "react-router-dom";
 export default function AuthForm({register}){const [msg,setMsg]=useState("");
-return <div className="card mx-auto max-w-sm"><h1 className="text-2xl">{register?"Create account":"Sign in"}</h1>
+return <div className="card mx-auto max-w-sm md:p-8"><h1 className="text-2xl">{register?"Create account":"Sign in"}</h1><p className="mt-1 text-sm text-muted">You can also study without an account.</p>
 <form className="mt-4 space-y-3" onSubmit={e=>{e.preventDefault();setMsg("Accounts are not available yet. Continue as a guest for now.")}}>
 {register&&<label className="block text-sm">Name<input className="field mt-1" required/></label>}
 <label className="block text-sm">Email<input type="email" className="field mt-1" required/></label>
